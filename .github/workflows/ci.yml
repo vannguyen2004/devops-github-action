@@ -9,13 +9,17 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: "Say hello world"
-              run: echo "hello world ${{ env.DATE }} ${{ env.MONTH }} ${{ env.YEAR }}"
+              run: |
+                MONTH="November"
+                echo "hello world ${{ env.DATE }} ${{ env.MONTH }} ${{ env.YEAR }}"
               env:
                 YEAR: "2026"
     initial-github-action-2:
         runs-on: ubuntu-latest
         steps:
             - name: "Say hello world"
-              run: echo "hello world 2 ${{ env.DATE }} ${{ env.MONTH }} ${{ env.YEAR }}"
+              run: |
+                MONTH="November"
+                echo "hello world 2 $DATE }} $MONTH $YEAR"
               env:
                 YEAR: "2026"
