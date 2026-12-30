@@ -16,6 +16,8 @@ jobs:
                 YEAR: "2026"
     initial-github-action-2:
         runs-on: ubuntu-latest
+        env:
+            MONTH: december
         steps:
             - name: "Say hello world"
               run: |
