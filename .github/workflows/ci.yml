@@ -1,10 +1,11 @@
 on:
-  push:
-    branches: [main]
-
+    workflow_dispatch
+env:
+    DATE: monday
 jobs:
     initial-github-action:
         runs-on: ubuntu-latest
         steps:
-            - run: echo "hello world"
+            - name: "Say hello world"
+              run: echo "hello world $DATE"
     
