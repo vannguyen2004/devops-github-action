@@ -1,0 +1,8 @@
+name: Sample github action if this field empty the file name will be used
+on: push
+jobs:
+    initial-github-action:
+        runs-on: ubuntu-latest
+        steps:
+            - run: echo "hello world"
+    
