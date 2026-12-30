@@ -15,6 +15,7 @@ jobs:
               env:
                 YEAR: "2026"
     initial-github-action-2:
+        needs: [initial-github-action]
         runs-on: ubuntu-latest
         env:
             MONTH: december
