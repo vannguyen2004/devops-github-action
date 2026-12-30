@@ -10,7 +10,7 @@ jobs:
         steps:
             - name: "Say hello world"
               run: |
-                MONTH="November"
+                export MONTH="November"
                 echo "hello world ${{ env.DATE }} ${{ env.MONTH }} ${{ env.YEAR }}"
               env:
                 YEAR: "2026"
@@ -19,7 +19,7 @@ jobs:
         steps:
             - name: "Say hello world"
               run: |
-                MONTH="November"
-                echo "hello world 2 $DATE }} $MONTH $YEAR"
+                export  MONTH="November"
+                echo "hello world 2 $DATE  $MONTH $YEAR"
               env:
                 YEAR: "2026"
