@@ -1,25 +1,22 @@
 name: Passing information between job
 on:
-    workflow_dispatch:
+  workflow_dispatch:
 jobs:
-    job1:
-        runs-on: ubuntu-24.04
-        outputs:
-            storage-1: ${{ steps.step1.outputs.foo}}
-        steps:
-            - name: "Run step 1 of job 1"
-              id: step1
-              run: |
-                export foo="abc"
-    job2:
-        runs-on: ubuntu-24.04
-        needs: job1
-        steps:
-            - name: "Run storage input in job 1"
-              id: step2
-              run: |
-                echo "foo value is: ${{ needs.job1.outputs.storage-1}} "
+  job1:
+    runs-on: ubuntu-24.04
+    outputs:
+      storage_1: ${{ steps.step1.outputs.foo }}
+    steps:
+      - name: "Run step 1 of job 1"
+        id: step1
+        run: |
+          echo "foo=abc" >> "$GITHUB_OUTPUT"
 
-
-
-              
+  job2:
+    runs-on: ubuntu-24.04
+    needs: job1
+    steps:
+      - name: "Read output from job 1"
+        id: step2
+        run: |
+          echo "foo value is: ${{ needs.job1.outputs.storage_1 }}"
