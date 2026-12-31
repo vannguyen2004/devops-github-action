@@ -18,7 +18,7 @@ jobs:
             - name: "Run storage input in job 1"
               id: step2
               run: |
-                echo "foo value is: $ {{ needs.job1.outputs.storage-1}} "
+                echo "foo value is: ${{ needs.job1.outputs.storage-1}} "
 
 
 
