@@ -38,3 +38,10 @@ jobs:
                 echo "hello world 2 $DATE  $MONTH $YEAR"
               env:
                 YEAR: "2026"
+    check_working_directory:
+      runs-on: ubuntu-24.04
+      steps:
+        - name: "Check working directory"
+          run: |
+            pwd
+            ls -la
