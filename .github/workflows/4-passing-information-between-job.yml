@@ -3,7 +3,7 @@ on:
     workflow_dispatch:
 jobs:
     job1:
-        runs-on: ubuntu:latest
+        runs-on: ubuntu-24.04
         outputs:
             storage-1: ${{ steps.step1.outputs.foo}}
         steps:
@@ -12,7 +12,7 @@ jobs:
               run: |
                 export foo="abc"
     job2:
-        runs-on: ubuntu:latest
+        runs-on: ubuntu-24.04
         needs: job1
         steps:
             - name: "Run storage input in job 1"
