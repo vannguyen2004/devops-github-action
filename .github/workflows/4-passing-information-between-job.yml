@@ -1,0 +1,25 @@
+name: Passing information between job
+on:
+    workflow_dispatch:
+jobs:
+    job1:
+        runs-on: ubuntu:latest
+        outputs:
+            storage-1: ${{ steps.step1.outputs.foo}}
+        steps:
+            - name: "Run step 1 of job 1"
+              id: step1
+              run: |
+                export foo="abc"
+    job2:
+        runs-on: ubuntu:latest
+        needs: job1
+        steps:
+            - name: "Run storage input in job 1"
+              id: step2
+              run: |
+                echo "foo value is: $ {{ needs.job1.outputs.storage-1}} "
+
+
+
+              
