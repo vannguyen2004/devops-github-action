@@ -1,0 +1,17 @@
+name: Inspect Github output
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect-output:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect GITHUB_OUTPUT
+        shell: bash
+        run: |
+          echo "Path: $GITHUB_OUTPUT"
+          ls -la "$GITHUB_OUTPUT"
+          echo "test=hello" >> "$GITHUB_OUTPUT"
+          echo "--- Content ---"
+          cat "$GITHUB_OUTPUT"
