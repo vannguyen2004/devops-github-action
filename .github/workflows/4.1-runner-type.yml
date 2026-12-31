@@ -1,0 +1,27 @@
+name: runner type
+on:
+    workflow_dispatch:
+jobs:
+    ubuntu_type:
+        runs-on: ubuntu-24.04
+        steps:
+            - name: Show runner linux info
+              run: |
+                echo "Runner: ${{ runner.os}}-${{ runner.arch}}"
+                echo "name (type): ${{ runner.name}}"
+    window_type:
+        runs-on: windows-11-arm
+        steps:
+            - name: Show runner window info
+              run: |
+                echo "Runner: ${{ runner.os}}-${{ runner.arch}}"
+                echo "name (type): ${{ runner.name}}"	
+    macOS_type:
+        runs-on: macos-15-intel
+        steps:
+            - name: Show runner macOS info
+              run: |
+                echo "Runner: ${{ runner.os}}-${{ runner.arch}}"
+                echo "name (type): ${{ runner.name}}"
+
+
