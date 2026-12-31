@@ -1,3 +1,4 @@
+name: Basic workflow
 on:
     workflow_dispatch
 env:
@@ -8,12 +9,23 @@ jobs:
             MONTH: december
         runs-on: ubuntu-latest
         steps:
-            - name: "Say hello world"
+            - id: Step1
+              name: "Say hello world"
               run: |
                 export MONTH="November"
                 echo "hello world ${{ env.DATE }} ${{ env.MONTH }} ${{ env.YEAR }}"
               env:
                 YEAR: "2026"
+            - id: "Step-2"
+              name: inspect GITHUB_OUTPUT
+              shell: bash
+              run: |
+                echo "Path: $GITHUB_OUTPUT"
+                ls -la "$GITHUB_OUTPUT"
+                echo "text=hello" >> $GITHUB_OUTPUT
+                echo "-------------content-------------"
+                cat "$GITHUB_OUTPUT"
+
     initial-github-action-2:
         needs: [initial-github-action]
         runs-on: ubuntu-latest
