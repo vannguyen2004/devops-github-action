@@ -2,6 +2,9 @@ name: Inspect Github output
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - nguyen/feature_1
 
 jobs:
   inspect-output:
