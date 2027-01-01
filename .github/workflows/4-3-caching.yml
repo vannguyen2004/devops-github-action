@@ -3,7 +3,7 @@ on:
     workflow_dispatch:
 jobs:
     action_cache:
-        runs-on: ubutun-24.04
+        runs-on: ubuntu-24.04
         steps:
             # Checkout repository
             - name: Action Checkout
