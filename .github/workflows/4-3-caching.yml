@@ -1,0 +1,40 @@
+name: Caching
+on:
+    workflow_dispatch:
+jobs:
+    action_cache:
+        runs-on: ubutun-24.04
+        steps:
+            # Checkout repository
+            - name: Action Checkout
+              id: action-checkout
+              uses: actions/checkout@v6
+            
+            # Cache
+            - name: Caching
+              id: caching
+              uses: actions/cache@v6
+              with:
+                path: demo_cache
+                key: ${{ runner.os}}-cache
+
+            - name: Generate cache
+              id: generate-cache
+              if: steps.caching.outputs.cache-hit != 'true'
+              run: |
+                mkdir demo_cache
+                date > demo_cache/date.txt
+            
+            - name: Check Cache
+              id: check-cache
+              run: |
+                if [ -d "demo_cache" ]; then
+                    echo "exists=true" >> "$GITHUB_OUTPUT"
+                else
+                    echo "exists=false" >> "$GITHUB_OUTPUT"
+                fi
+            # Display cache if exists
+            - name: Display cache
+              id: display-cache
+              if: steps.check-cache.outputs.exists == 'true'
+              run: cat demo_cache/date.txt
